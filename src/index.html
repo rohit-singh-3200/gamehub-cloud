@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameHub Cloud</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="main.js" defer></script>
+</head>
+
+<body>
+
+    <header class="toolbar">
+        <nav>
+            <button>Library</button>
+            <button>View</button>
+            <button>Tools</button>
+        </nav>
+
+        <button id="add-game">+ Add Game</button>
+    </header>
+
+    <main class="container">
+
+        <aside class="sidebar">
+            <input type="search" id="search"
+                   placeholder="Search games">
+
+            <h3>Favourites</h3>
+            <ul id="favourites-list"></ul>
+
+            <h3>Installed</h3>
+            <ul id="game-list"></ul>
+        </aside>
+
+        <section class="game-details">
+            <div id="game-banner"></div>
+
+            <div class="game-info">
+                <h1 id="game-title">Select a game</h1>
+                <button id="play-game" disabled>▶ Play</button>
+            </div>
+
+            <div class="tabs">
+                <button>Overview</button>
+                <button>Screenshots</button>
+                <button>Properties</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <span id="game-count">0 games</span>
+        <span>Local library</span>
+    </footer>
+
+</body>
+</html>
