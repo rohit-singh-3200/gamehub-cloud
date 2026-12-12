@@ -64,8 +64,65 @@ nav {
     height: 100%;
 }
 
-nav button:first-child {
-    border-bottom: 2px solid white;
+/* Desktop menus */
+
+.menu {
+    position: relative;
+    height: 100%;
+}
+
+.menu-btn {
+    height: 100%;
+}
+
+.menu.active > .menu-btn {
+    background-color: var(--hover);
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 190px;
+    background-color: #252525;
+    border: 1px solid #444;
+    padding: 4px;
+    z-index: 100;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.4);
+}
+
+.menu.active .dropdown {
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown button {
+    width: 100%;
+    text-align: left;
+    font-size: 13px;
+    padding: 8px 14px;
+    white-space: nowrap;
+}
+
+.dropdown button:hover {
+    background-color: #414141;
+}
+
+.dropdown hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 4px 6px;
+}
+
+/* Hidden sidebar */
+
+.container.sidebar-hidden {
+    grid-template-columns: 1fr;
+}
+
+.container.sidebar-hidden .sidebar {
+    display: none;
 }
 
 /* Main layout */
@@ -203,4 +260,46 @@ footer {
 
 ::-webkit-scrollbar-thumb:hover {
     background-color: #666666;
+}
+
+.sidebar li.empty-message {
+    color: var(--secondary-text);
+    font-size: 13px;
+    font-style: italic;
+    cursor: default;
+    background: transparent;
+    padding: 10px;
+}
+
+.sidebar li.empty-message:hover {
+    background: transparent;
+}
+
+.game-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#favourite-game {
+    font-size: 28px;
+    padding: 4px 10px;
+    color: var(--secondary-text);
+}
+
+#favourite-game:hover:not(:disabled) {
+    color: white;
+}
+
+#favourite-game.active {
+    color: #f5b942;
+}
+
+#favourite-game.active:hover {
+    color: #ffd166;
+}
+
+#favourite-game:disabled {
+    opacity: 0.3;
+    cursor: default;
 }

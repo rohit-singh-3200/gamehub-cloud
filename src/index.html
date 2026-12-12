@@ -6,16 +6,52 @@
     <title>GameHub Cloud</title>
     <link rel="stylesheet" href="styles.css">
     <script src="main.js" defer></script>
+    <script src="menus.js" defer></script>
 </head>
 
 <body>
 
     <header class="toolbar">
         <nav>
-            <button>Library</button>
-            <button>View</button>
-            <button>Tools</button>
-        </nav>
+    <div class="menu">
+        <button class="menu-btn">Library</button>
+
+        <div class="dropdown">
+            <button id="show-all">All Games</button>
+            <button id="show-favourites">Favourites</button>
+        </div>
+    </div>
+
+    <div class="menu">
+        <button class="menu-btn">View</button>
+
+        <div class="dropdown">
+            <button id="toggle-sidebar">Toggle Sidebar</button>
+
+            <hr>
+
+            <button id="sort-asc">Sort A–Z</button>
+            <button id="sort-desc">Sort Z–A</button>
+
+            <hr>
+
+            <button id="fullscreen">Fullscreen</button>
+        </div>
+    </div>
+
+    <div class="menu">
+        <button class="menu-btn">Tools</button>
+
+        <div class="dropdown">
+            <button id="menu-add-game">Add Game</button>
+            <button id="refresh-library">Refresh Library</button>
+
+            <hr>
+
+            <button id="system-info">System Information</button>
+        </div>
+    </div>
+</nav>
 
         <button id="add-game">+ Add Game</button>
     </header>
@@ -38,7 +74,17 @@
 
             <div class="game-info">
                 <h1 id="game-title">Select a game</h1>
-                <button id="play-game" disabled>▶ Play</button>
+                <div class="game-actions">
+            <button id="play-game" disabled>▶ Play</button>
+
+            <button id="favourite-game"
+                    title="Add to favourites"
+                    aria-label="Toggle favourite"
+                    aria-pressed="false"
+                    disabled>
+                ☆
+            </button>
+                </div>
             </div>
 
             <div class="tabs">
