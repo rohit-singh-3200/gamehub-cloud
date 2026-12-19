@@ -1,4 +1,5 @@
 """Collect upstream licence texts for review. Includes build tools conservatively."""
+import shutil, zipfile
 import hashlib, json, re, subprocess, tomllib
 from pathlib import Path
 
@@ -34,15 +35,27 @@ def record(kind, name, version, license, root, explicit=None, repo=None, authors
         files[sha] = text
     records.append(dict(kind=kind,name=name,version=version,license=license,files=found,repository=repo,authors=authors))
 
+sources = zipfile.ZipFile(out/"MPL-SOURCES.zip","w",zipfile.ZIP_DEFLATED)
 for p in sorted(meta["packages"], key=lambda x:(x["name"],x["version"])):
     if p["source"]:
         record("cargo",p["name"],p["version"],p["license"],Path(p["manifest_path"]).parent,
                p["license_file"],p["repository"],p["authors"])
+        root = Path(p["manifest_path"]).parent
+        vcs = root/".cargo_vcs_info.json"
+        if vcs.exists():
+            records[-1]["commit"] = json.loads(vcs.read_text(encoding="utf8"))["git"]["sha1"]
+        if "MPL-2.0" in (p["license"] or ""):
+            archive = root.parents[2]/"cache"/root.parent.name/(root.name+".crate")
+            assert archive.is_file(), archive.name
+            sources.write(archive,archive.name)
+        if p["name"]=="webview2-com-sys":
+            print([str(f.relative_to(root)) for f in root.rglob("*") if f.is_file()][:55])
+sources.close()
 for path,p in json.loads(Path("package-lock.json").read_text())["packages"].items():
     if path and Path(path).is_dir():
         record("npm-tool",path.removeprefix("node_modules/"),p["version"],p.get("license"),Path(path))
 std = Path(run("rustc","--print","sysroot"))/"share/doc/rust"
-for f in ["COPYRIGHT","LICENSE-APACHE","LICENSE-MIT","COPYRIGHT.html"]:
+for f in ["COPYRIGHT","LICENSE-APACHE","LICENSE-MIT","COPYRIGHT-library.html"]:
     if (std/f).is_file():
         (out/f).write_bytes((std/f).read_bytes())
 locked = tomllib.loads(Path("src-tauri/Cargo.lock").read_text())["package"]
