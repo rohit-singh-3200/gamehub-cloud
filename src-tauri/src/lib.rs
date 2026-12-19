@@ -251,3 +251,6 @@ mod tests {
         assert_eq!(list(&db).unwrap()[0].id, b);
     }
 }
+
+#[cfg(test)]
+mod library_regression;
