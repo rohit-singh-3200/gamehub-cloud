@@ -2,12 +2,12 @@
 setlocal
 cd /d "%~dp0"
 if not exist node_modules\@tauri-apps\cli\tauri.js (
-  call npm install --no-audit --no-fund
+  call npm ci --no-audit --no-fund
   if errorlevel 1 goto fail
 )
 call npm test
 if errorlevel 1 goto fail
-call npm run test:rust
+call npm run test:rust -- --locked
 if errorlevel 1 goto fail
 call npm run build:exe
 if errorlevel 1 goto fail

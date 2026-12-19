@@ -1,38 +1,62 @@
 name: GameHub Windows
 on:
-  workflow_dispatch:
-    inputs:
-      installer:
-        description: Also build an NSIS setup file
-        type: boolean
-        default: false
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      installer:
+        description: Upload the EXE and NSIS installer as workflow artifacts
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm test
   windows:
+    needs: frontend
     runs-on: windows-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
       - uses: dtolnay/rust-toolchain@stable
-      - name: Install CLI, test and build
-        run: .\build-windows.cmd
-      - uses: actions/upload-artifact@v4
-        with:
-          name: GameHub-Windows
-          path: dist/GameHub.exe
-          if-no-files-found: error
-      - if: inputs.installer
+      - name: Install dependencies
+        shell: pwsh
+        run: |
+          npm ci
+      - run: npm test
+      - name: Run Rust tests
+        shell: pwsh
+        run: |
+          npm run test:rust -- --locked
+      - run: npm run build:exe
+      - if: github.event_name == 'workflow_dispatch' && inputs.installer
         run: npm run build:installer
-      - if: inputs.installer
+      - if: github.event_name == 'workflow_dispatch' && inputs.installer
         uses: actions/upload-artifact@v4
         with:
           name: GameHub-Setup
           path: src-tauri/target/release/bundle/nsis/*.exe
           if-no-files-found: error
+          retention-days: 7
+      - if: github.event_name == 'workflow_dispatch' && inputs.installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: GameHub-Windows
+          path: dist/GameHub.exe
+          if-no-files-found: error
+          retention-days: 7

@@ -7,3 +7,15 @@
 *.sqlite3*
 *.pdb
 artwork.env
+!.env.example
+*.sqlite*
+*.db
+*.db-*
+*.bak
+*.pfx
+*.p12
+*.key
+*.pem
+*.log
+/coverage/
+/GameHub-GitHub.patch
