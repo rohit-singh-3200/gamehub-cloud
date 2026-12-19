@@ -1,0 +1,26 @@
+name: Windows dependency notices
+on:
+  push:
+    branches: [audit/windows-notices-v020]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: python scripts/windows_notices.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dependency-evidence
+          path: notices/
+          retention-days: 7
+          if-no-files-found: error
