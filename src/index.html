@@ -1,105 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GameHub Cloud</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="main.js" defer></script>
-    <script src="menus.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GameHub Cloud</title>
+  <link rel="stylesheet" href="library.css">
+  <script defer src="main.js"></script>
 </head>
-
 <body>
-
-    <header class="toolbar">
-        <nav>
-    <div class="menu">
-        <button class="menu-btn">Library</button>
-
-        <div class="dropdown">
-            <button id="show-all">All Games</button>
-            <button id="show-favourites">Favourites</button>
-        </div>
+  <header>
+    <div class="brand"><img width="36" height="36" src="gamehub.png" alt="">GameHub<span>Cloud</span></div>
+    <div class="nav-actions">
+      <button id="add-game" title="Choose a game executable">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add game
+      </button>
+      <button id="scan-all" class="primary" title="Check all local drives, Steam, Epic, Ubisoft Connect and GOG">
+        <svg viewBox="0 0 24 24"><path d="M3 9V5q0-2 2-2h4m6 0h4q2 0 2 2v4m0 6v4q0 2-2 2h-4m-6 0H5q-2 0-2-2v-4M3 12h18"/></svg>
+        <span id="scan-label">Scan for games</span>
+      </button>
     </div>
-
-    <div class="menu">
-        <button class="menu-btn">View</button>
-
-        <div class="dropdown">
-            <button id="toggle-sidebar">Toggle Sidebar</button>
-
-            <hr>
-
-            <button id="sort-asc">Sort A–Z</button>
-            <button id="sort-desc">Sort Z–A</button>
-
-            <hr>
-
-            <button id="fullscreen">Fullscreen</button>
+  </header>
+  <main>
+    <aside class="sidebar">
+      <div class="side-heading"><h2>Library</h2>
+        <button id="refresh-library" title="Reload saved games" aria-label="Reload saved games">
+          <svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-.6 6M20 4v6h-6"/></svg>
+        </button>
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        <input id="search" type="search" placeholder="Search games" aria-label="Search games" maxlength="120">
+      </label>
+      <div class="filters">
+        <select id="filter" aria-label="Library filter">
+          <option value="all">All games</option><option value="favourites">Favourites</option>
+          <option>Steam</option><option value="Epic">Epic Games</option>
+          <option value="Ubisoft">Ubisoft Connect</option><option>GOG</option><option>Local</option>
+        </select>
+        <select id="sort" aria-label="Sort games">
+          <option value="default">Added</option><option value="asc">A – Z</option><option value="desc">Z – A</option>
+        </select>
+      </div>
+      <nav aria-label="Games">
+        <h3>Favourites</h3><ul id="favourites-list"></ul>
+        <h3>Installed</h3><ul id="game-list"></ul>
+      </nav>
+    </aside>
+    <section id="library" class="welcome" aria-label="Game details">
+      <div class="hero">
+        <div id="game-banner" aria-hidden="true"></div>
+        <div class="heading">
+          <div id="provider"></div>
+          <h1 id="game-title">Your game library</h1>
+          <p id="empty-hint">Use <b>Scan for games</b> to find installed titles on your drives and in your launchers, or add a game by hand.</p>
+          <div class="game-actions">
+            <button id="play-game" class="primary">▶ Play</button>
+            <button id="favourite-game" aria-label="Add to favourites">☆</button>
+          </div>
         </div>
-    </div>
-
-    <div class="menu">
-        <button class="menu-btn">Tools</button>
-
-        <div class="dropdown">
-            <button id="menu-add-game">Add Game</button>
-            <button id="refresh-library">Refresh Library</button>
-
-            <hr>
-
-            <button id="system-info">System Information</button>
-        </div>
-    </div>
-</nav>
-
-        <button id="add-game">+ Add Game</button>
-    </header>
-
-    <main class="container">
-
-        <aside class="sidebar">
-            <input type="search" id="search"
-                   placeholder="Search games">
-
-            <h3>Favourites</h3>
-            <ul id="favourites-list"></ul>
-
-            <h3>Installed</h3>
-            <ul id="game-list"></ul>
-        </aside>
-
-        <section class="game-details">
-            <div id="game-banner"></div>
-
-            <div class="game-info">
-                <h1 id="game-title">Select a game</h1>
-                <div class="game-actions">
-            <button id="play-game" disabled>▶ Play</button>
-
-            <button id="favourite-game"
-                    title="Add to favourites"
-                    aria-label="Toggle favourite"
-                    aria-pressed="false"
-                    disabled>
-                ☆
-            </button>
-                </div>
-            </div>
-
-            <div class="tabs">
-                <button>Overview</button>
-                <button>Screenshots</button>
-                <button>Properties</button>
-            </div>
-        </section>
-
-    </main>
-
-    <footer>
-        <span id="game-count">0 games</span>
-        <span>Local library</span>
-    </footer>
-
+      </div>
+      <div class="tabs"></div>
+      <div class="welcome-sources"><span>Steam</span><span>Epic Games</span><span>Ubisoft Connect</span><span>GOG</span><span>Local drives</span></div>
+    </section>
+  </main>
+  <footer>
+    <span id="game-count">0 games</span>
+    <span id="feedback" aria-live="polite" role="status"></span>
+    <span id="activity" aria-live="polite"></span>
+    <span class="local-badge">Local library</span>
+  </footer>
+  <dialog id="confirm-remove">
+    <h2>Remove game?</h2><p id="remove-text"></p>
+    <form method="dialog" class="scan-actions"><button class="scan-end" value="no">Cancel</button><button class="danger" value="yes">Remove</button></form>
+  </dialog>
 </body>
 </html>

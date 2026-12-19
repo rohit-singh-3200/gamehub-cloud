@@ -1,0 +1,16 @@
+const fs = require("node:fs");
+const path = require("node:path");
+if (process.platform !== "win32") throw new Error("Run the Windows build on Windows.");
+const target = process.env.CARGO_TARGET_DIR || path.join(__dirname, "src-tauri", "target");
+const release = path.join(target, process.env.CARGO_BUILD_TARGET || "", "release");
+const source = path.join(release, "gamehub-cloud.exe");
+const dir = path.join(__dirname, "dist");
+const output = path.join(dir, "GameHub.exe");
+const exe = fs.openSync(source,"r");
+const magic = Buffer.alloc(2);
+fs.readSync(exe, magic, 0, 2, 0);
+fs.closeSync(exe);
+if (magic.toString() !== "MZ") throw new Error("Unexpected executable format.");
+fs.mkdirSync(dir, {recursive:true});
+fs.copyFileSync(source,output);
+console.log("Built " + output + " (" + (fs.statSync(output).size/1048576).toFixed(2) + " MiB)");
