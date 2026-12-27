@@ -142,6 +142,13 @@ Close the development session before building. See the [Windows test matrix](doc
 
 Pull requests and pushes to `main` run the Node.js tests on Linux, then repeat them on Windows, run the Rust tests and build the Windows executable. Maintainers can select **Actions → GameHub Windows → Run workflow → Upload the EXE and NSIS installer** to package both files. Build artifacts expire after seven days. Publishing a release is a separate step.
 
+### Verify a packaged Windows build
+
+1. From the [Windows workflow](.github/workflows/windows.yml), check that both test jobs passed for the commit you intend to package.
+2. For an installer, run the manual workflow with installer output enabled. Download the artifacts from that same run and extract them to an empty directory.
+3. On a Windows test account, add one trusted local game, mark it as a favourite and restart the app. Confirm that the entry and favourite persist. Test launching the game separately from fetching its artwork.
+4. If the standalone executable works but installation fails, record the Windows version, installer filename and failing step. Follow the [release checklist](docs/RELEASE.md) before distribution.
+
 ## Licence and commercial use
 
 GameHub Cloud is a source-available project by [Rohit Kumar Pramod Singh](https://github.com/rohit-singh-3200).
